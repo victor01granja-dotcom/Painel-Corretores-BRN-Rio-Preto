@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel de Corretores · BRN Rio Preto</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+:root{--bg:#0f1720;--card:#17212d;--line:#24313f;--txt:#e8eef4;--mut:#8ea0b2;--acc:#2fb67c;--acc2:#4a90d9;--warn:#e0a83a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--txt);padding:24px}
+header{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;margin-bottom:20px}
+h1{font-size:26px;font-weight:700}
+.sub{color:var(--mut);font-size:14px;margin-top:4px}
+.live{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--mut)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--acc);animation:p 2s infinite}
+@keyframes p{50%{opacity:.3}}
+.banner{background:#3a2c10;color:#f5d58a;border:1px solid #6b5220;padding:10px 14px;border-radius:10px;font-size:14px;margin-bottom:16px;display:none}
+.grid{display:grid;gap:16px}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.k-l{color:var(--mut);font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.k-v{font-size:32px;font-weight:700;margin-top:6px}
+.k-s{color:var(--mut);font-size:13px;margin-top:4px}
+.bar{height:8px;background:var(--line);border-radius:4px;margin-top:10px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--acc);border-radius:4px}
+.two{grid-template-columns:1.3fr 1fr;margin-bottom:16px}
+@media(max-width:900px){.two{grid-template-columns:1fr}}
+h2{font-size:16px;margin-bottom:14px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{color:var(--mut);font-weight:500;text-align:left;font-size:12px;text-transform:uppercase;padding:8px 6px;border-bottom:1px solid var(--line)}
+td{padding:11px 6px;border-bottom:1px solid var(--line)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.pos{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--line);font-weight:700;font-size:13px;margin-right:8px}
+tr:nth-child(1) .pos{background:#c9a227;color:#111}
+tr:nth-child(2) .pos{background:#a8b2bd;color:#111}
+tr:nth-child(3) .pos{background:#b87333;color:#111}
+.recado{font-size:17px;line-height:1.5;border-left:4px solid var(--acc);padding-left:14px}
+.chart{position:relative;height:260px}
+footer{color:var(--mut);font-size:12px;margin-top:18px;text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Painel de Corretores · BRN Rio Preto</h1>
+    <div class="sub" id="periodo"></div>
+  </div>
+  <div class="live"><span class="dot"></span><span id="upd">carregando…</span></div>
+</header>
+<div class="banner" id="banner">⚠️ Dados de exemplo — o painel será atualizado com os números reais.</div>
+
+<section class="grid kpis" id="kpis"></section>
+
+<section class="grid two">
+  <div class="card"><h2>🏆 Ranking de corretores</h2>
+    <table><thead><tr><th>Corretor</th><th class="n">Vendas</th><th class="n">VGV</th><th class="n">Visitas</th><th class="n">Conv. lead→venda</th></tr></thead><tbody id="rank"></tbody></table>
+  </div>
+  <div class="card"><h2>Vendas por semana</h2><div class="chart"><canvas id="cSem"></canvas></div></div>
+</section>
+
+<section class="grid two">
+  <div class="card"><h2>Por empreendimento</h2>
+    <table><thead><tr><th>Empreendimento</th><th class="n">Vendas</th><th class="n">VGV</th><th class="n">Estoque</th></tr></thead><tbody id="emp"></tbody></table>
+  </div>
+  <div class="card"><h2>Funil da equipe</h2><div class="chart"><canvas id="cFunil"></canvas></div></div>
+</section>
+
+<section class="card"><h2>📣 Recado do gerente</h2><p class="recado" id="recado"></p></section>
+<footer>Atualiza automaticamente a cada 5 minutos.</footer>
+
+<script>
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+const sum=(a,k)=>a.reduce((s,x)=>s+(x[k]||0),0);
+let charts=[];
+Chart.defaults.color='#8ea0b2';Chart.defaults.borderColor='#24313f';
+async function load(){
+  const d=await (await fetch('data.json?t='+Date.now())).json();
+  document.getElementById('banner').style.display=d.exemplo?'block':'none';
+  document.getElementById('periodo').textContent='Período: '+d.periodo;
+  document.getElementById('upd').textContent='Atualizado em '+new Date(d.atualizado_em).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'});
+  const c=d.corretores, vendas=sum(c,'vendas'), vgv=sum(c,'vgv'), leads=sum(c,'leads'), visitas=sum(c,'visitas'), props=sum(c,'propostas');
+  const pv=Math.min(100,vendas/d.meta_mes.vendas*100), pg=Math.min(100,vgv/d.meta_mes.vgv*100);
+  document.getElementById('kpis').innerHTML=`
+   <div class="card"><div class="k-l">Vendas no mês</div><div class="k-v">${vendas}</div><div class="k-s">Meta: ${d.meta_mes.vendas} (${pv.toFixed(0)}%)</div><div class="bar"><i style="width:${pv}%"></i></div></div>
+   <div class="card"><div class="k-l">VGV no mês</div><div class="k-v">${brl(vgv)}</div><div class="k-s">Meta: ${brl(d.meta_mes.vgv)} (${pg.toFixed(0)}%)</div><div class="bar"><i style="width:${pg}%"></i></div></div>
+   <div class="card"><div class="k-l">Ticket médio</div><div class="k-v">${vendas?brl(vgv/vendas):'—'}</div><div class="k-s">por venda</div></div>
+   <div class="card"><div class="k-l">Visitas</div><div class="k-v">${visitas}</div><div class="k-s">${visitas?(vendas/visitas*100).toFixed(0):0}% viraram venda</div></div>`;
+  document.getElementById('rank').innerHTML=[...c].sort((a,b)=>b.vendas-a.vendas||b.vgv-a.vgv).map((x,i)=>`<tr><td><span class="pos">${i+1}</span>${x.nome}</td><td class="n">${x.vendas}</td><td class="n">${brl(x.vgv)}</td><td class="n">${x.visitas}</td><td class="n">${x.leads?(x.vendas/x.leads*100).toFixed(1):'0'}%</td></tr>`).join('');
+  document.getElementById('emp').innerHTML=d.empreendimentos.map(e=>`<tr><td>${e.nome}</td><td class="n">${e.vendas}</td><td class="n">${brl(e.vgv)}</td><td class="n">${e.estoque}</td></tr>`).join('');
+  document.getElementById('recado').textContent=d.recado||'';
+  charts.forEach(x=>x.destroy());
+  charts=[
+   new Chart(cSem,{type:'bar',data:{labels:d.vendas_semana.map(s=>s.semana),datasets:[{data:d.vendas_semana.map(s=>s.vendas),backgroundColor:'#4a90d9',borderRadius:6}]},options:{maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{precision:0}}}}}),
+   new Chart(cFunil,{type:'bar',data:{labels:['Leads','Visitas','Propostas','Vendas'],datasets:[{data:[leads,visitas,props,vendas],backgroundColor:['#3b5b7a','#4a90d9','#e0a83a','#2fb67c'],borderRadius:6}]},options:{indexAxis:'y',maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{beginAtZero:true}}}})
+  ];
+}
+load().catch(e=>document.getElementById('upd').textContent='Erro ao carregar dados');
+setInterval(()=>load().catch(()=>{}),5*60*1000);
+</script>
+</body>
+</html>
