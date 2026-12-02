@@ -90,7 +90,12 @@ footer{color:var(--mut);font-size:12px;margin-top:18px;text-align:center}
 .sem .cel2{display:block;border-left:4px solid var(--c);padding:4px 8px;margin-bottom:4px;border-radius:4px;background:#121b26}
 .sem th.hj{color:var(--acc)}
 #tabs,#prog{display:none}
-body.tv{max-width:none;padding:16px 22px}
+body.tv{max-width:none;padding:14px 20px;overflow:hidden}
+html:has(body.tv){overflow:hidden}
+body.tv .four{grid-template-columns:repeat(4,1fr)!important}
+body.tv .two{grid-template-columns:1.3fr 1fr!important}
+body.tv .rot{grid-template-columns:1.4fr 1fr 1.2fr!important}
+body.tv .kpis{grid-template-columns:repeat(4,1fr)!important}
 body.tv section[data-s]:not(.on){display:none!important}
 body.tv #tabs{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
 body.tv #prog{display:block;height:4px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:14px}
@@ -272,6 +277,7 @@ function render(){
   document.getElementById('recado').textContent=D.recado||'';
   renderDia();
   try{renderRotina()}catch(e){console.error(e)}
+  if(typeof tvOn!=='undefined'&&tvOn) fitSoon();
 }
 
 function renderDia(){
@@ -360,12 +366,27 @@ function showSlide(i){
   document.querySelectorAll('section[data-s]').forEach(e=>e.classList.toggle('on',+e.dataset.s===SL[slide].s));
   document.querySelectorAll('#tabs button').forEach((b,k)=>b.classList.toggle('at',k===slide));
   const p=document.querySelector('#prog i'); p.classList.remove('run'); void p.offsetWidth; p.style.setProperty('--dur',DUR/1000+'s'); p.classList.add('run');
-  Object.values(charts).forEach(c=>{try{c.resize()}catch(e){}});
   window.scrollTo(0,0);
+  if(tvOn) fitSoon();
 }
 function restartTV(){clearInterval(tvT);tvT=setInterval(()=>showSlide(slide+1),DUR);}
-const tvZoom=()=>{document.body.style.zoom=tvOn?Math.max(.8,Math.min(2,window.innerWidth/1500)):'';};
-window.addEventListener('resize',tvZoom);
+function tvZoom(){
+  const b=document.body;
+  if(!tvOn){b.style.zoom='';return;}
+  const W=innerWidth,H=innerHeight*0.98,maxZ=W/1150;
+  let z=Math.min(maxZ,W/1500);
+  for(let k=0;k<10;k++){
+    b.style.zoom=z;
+    const r=H/b.getBoundingClientRect().height;
+    if(r>=0.985&&r<=1.02) break;
+    const nz=Math.max(0.35,Math.min(maxZ,z*r));
+    if(Math.abs(nz-z)<0.005){ if(r<1){z=nz*0.97;b.style.zoom=z;} break;}
+    z=nz;
+  }
+}
+let fitT=null;
+const fitSoon=()=>{clearTimeout(fitT);fitT=setTimeout(()=>{tvZoom();Object.values(charts).forEach(c=>{try{c.resize()}catch(e){}});},120);};
+window.addEventListener('resize',fitSoon);
 function setTV(on){
   tvOn=on; document.body.classList.toggle('tv',on); tvZoom();
   document.getElementById('tvBtn').textContent=on?'✕ Sair do modo TV':'📺 Modo TV';
