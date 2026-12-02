@@ -1,0 +1,43 @@
+{
+  "inicio": "08:00",
+  "fim": "19:00",
+  "obs": "Quando chegar cliente na loja, pare o acompanhamento de prospecção e atenda em conjunto com os corretores que tiverem dificuldade.",
+  "livre": { "0": "Família ❤️" },
+  "dias": {
+    "1": [
+      {"ini":"08:00","fim":"09:00","tipo":"reuniao","titulo":"Reunião de equipe","desc":"Alinhamento da semana, metas e agenda."},
+      {"ini":"09:00","fim":"10:30","tipo":"adm","titulo":"ADM","desc":"Tratar docs · Subir pastas · Cadastrar leads de ações · Planejar prospecção externa · Alimentar redes sociais"},
+      {"ini":"10:30","fim":"14:00","tipo":"prod","titulo":"Produtividade","desc":"Meta do bloco: 10 contatos e 2 agendamentos"},
+      {"ini":"14:00","fim":"15:30","tipo":"adm","titulo":"ADM","desc":"Tratar docs · Subir pastas · Cadastrar leads de ações · Planejar prospecção externa · Alimentar redes sociais"},
+      {"ini":"15:30","fim":"19:00","tipo":"prod","titulo":"Produtividade","desc":"Meta do bloco: 10 contatos e 2 agendamentos"}
+    ],
+    "2": [
+      {"ini":"09:00","fim":"10:00","tipo":"adm","titulo":"ADM","desc":"Tratar docs · Subir pastas · Cadastrar leads de ações · Planejar prospecção externa · Alimentar redes sociais"},
+      {"ini":"10:30","fim":"14:00","tipo":"prod","titulo":"Produtividade","desc":"Meta do bloco: 10 contatos e 2 agendamentos"},
+      {"ini":"14:00","fim":"15:30","tipo":"adm","titulo":"ADM","desc":"Tratar docs · Subir pastas · Cadastrar leads de ações · Planejar prospecção externa · Alimentar redes sociais"},
+      {"ini":"15:30","fim":"19:00","tipo":"prod","titulo":"Produtividade","desc":"Meta do bloco: 10 contatos e 2 agendamentos"}
+    ],
+    "3": [
+      {"ini":"09:00","fim":"10:00","tipo":"adm","titulo":"ADM","desc":"Tratar docs · Subir pastas · Cadastrar leads de ações · Planejar prospecção externa · Alimentar redes sociais"},
+      {"ini":"10:30","fim":"14:00","tipo":"prod","titulo":"Produtividade","desc":"Meta do bloco: 10 contatos e 2 agendamentos"},
+      {"ini":"14:00","fim":"15:30","tipo":"adm","titulo":"ADM","desc":"Tratar docs · Subir pastas · Cadastrar leads de ações · Planejar prospecção externa · Alimentar redes sociais"},
+      {"ini":"15:30","fim":"19:00","tipo":"prod","titulo":"Produtividade","desc":"Meta do bloco: 10 contatos e 2 agendamentos"}
+    ],
+    "4": [
+      {"ini":"08:00","fim":"09:00","tipo":"treino","titulo":"Treinamento","desc":"Capacitação da equipe."},
+      {"ini":"09:00","fim":"10:00","tipo":"adm","titulo":"ADM","desc":"Tratar docs · Subir pastas · Cadastrar leads de ações · Planejar prospecção externa · Alimentar redes sociais"},
+      {"ini":"10:30","fim":"14:00","tipo":"prod","titulo":"Produtividade","desc":"Meta do bloco: 10 contatos e 2 agendamentos"},
+      {"ini":"14:00","fim":"15:30","tipo":"adm","titulo":"ADM","desc":"Tratar docs · Subir pastas · Cadastrar leads de ações · Planejar prospecção externa · Alimentar redes sociais"},
+      {"ini":"15:30","fim":"19:00","tipo":"prod","titulo":"Produtividade","desc":"Meta do bloco: 10 contatos e 2 agendamentos"}
+    ],
+    "5": [
+      {"ini":"09:00","fim":"10:00","tipo":"adm","titulo":"ADM","desc":"Tratar docs · Subir pastas · Cadastrar leads de ações · Planejar prospecção externa · Alimentar redes sociais"},
+      {"ini":"10:30","fim":"14:00","tipo":"prod","titulo":"Produtividade","desc":"Meta do bloco: 10 contatos e 2 agendamentos"},
+      {"ini":"14:00","fim":"15:30","tipo":"adm","titulo":"ADM","desc":"Tratar docs · Subir pastas · Cadastrar leads de ações · Planejar prospecção externa · Alimentar redes sociais"},
+      {"ini":"15:30","fim":"19:00","tipo":"prod","titulo":"Produtividade","desc":"Meta do bloco: 10 contatos e 2 agendamentos"}
+    ],
+    "6": [
+      {"ini":"09:00","fim":"14:00","tipo":"atend","titulo":"Atendimentos","desc":"Plantão de atendimentos agendados durante a semana."}
+    ]
+  }
+}
