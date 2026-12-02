@@ -89,6 +89,23 @@ footer{color:var(--mut);font-size:12px;margin-top:18px;text-align:center}
 .sem td,.sem th{font-size:13px;vertical-align:top}
 .sem .cel2{display:block;border-left:4px solid var(--c);padding:4px 8px;margin-bottom:4px;border-radius:4px;background:#121b26}
 .sem th.hj{color:var(--acc)}
+#tabs,#prog{display:none}
+body.tv{max-width:none;padding:16px 22px}
+body.tv section[data-s]:not(.on){display:none!important}
+body.tv #tabs{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+body.tv #prog{display:block;height:4px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:14px}
+#prog i{display:block;height:100%;width:0;background:var(--acc)}
+#prog i.run{animation:pg var(--dur,20s) linear forwards}
+@keyframes pg{to{width:100%}}
+#tabs button{font-size:14px;padding:7px 14px;border-radius:30px;color:var(--mut)}
+#tabs button.at{background:var(--acc);border-color:var(--acc);color:#0f1720}
+body.tv header{margin-bottom:10px}
+body.tv .card{padding:16px}
+body.tv .chart{height:340px!important}
+body.tv #tvBtn{background:var(--acc);color:#0f1720;border-color:var(--acc)}
+body.tv footer{display:none}
+body.tv td{padding:6px 6px}
+body.tv .av{width:38px;height:38px}
 </style>
 </head>
 <body>
@@ -98,14 +115,16 @@ footer{color:var(--mut);font-size:12px;margin-top:18px;text-align:center}
     <div class="sub" id="periodo"></div>
   </div>
   <div class="right">
+    <button id="tvBtn">📺 Modo TV</button>
     <select id="filtro" aria-label="Período"></select>
     <div class="live"><span class="dot"></span><span id="upd">carregando…</span></div>
   </div>
 </header>
+<nav id="tabs"></nav><div id="prog"><i></i></div>
 
-<section class="grid kpis" id="kpis"></section>
+<section class="grid kpis" id="kpis" data-s="1"></section>
 
-<section class="card" style="margin-bottom:16px">
+<section class="card" style="margin-bottom:16px" data-s="1">
   <div class="hd"><h2>⏰ Rotina de hoje · <span id="rDia"></span></h2><button id="rBtn">Ver semana</button></div>
   <div class="rot">
     <div class="box agora" id="rAgora"></div>
@@ -118,13 +137,13 @@ footer{color:var(--mut);font-size:12px;margin-top:18px;text-align:center}
   <div class="obs" id="rObs"></div>
 </section>
 
-<section class="card" style="margin-bottom:16px"><h2>🏆 Ranking do time</h2>
+<section class="card" style="margin-bottom:16px" data-s="2"><h2>🏆 Ranking do time</h2>
   <table><thead><tr><th>Corretor</th><th class="c">Agendados × Realizados</th><th class="c">Negociações em andamento</th><th class="c">Vendas realizadas</th><th class="n">VGV</th></tr></thead><tbody id="rank"></tbody></table>
   <h3>🤝 Imobiliárias parceiras</h3>
   <table><thead><tr><th>Parceiro</th><th class="c">Vendas</th><th class="n">VGV</th><th class="n">Ticket médio</th></tr></thead><tbody id="parc"></tbody></table>
 </section>
 
-<section class="card" style="margin-bottom:16px">
+<section class="card" style="margin-bottom:16px" data-s="3">
   <div class="hd">
     <h2>📞 Meta diária de agendamentos <span class="small">· mínimo <b id="metaDia"></b> por corretor/dia</span></h2>
     <div class="nav"><button id="dPrev" aria-label="Dia anterior">‹</button><input type="date" id="dia"><button id="dNext" aria-label="Próximo dia">›</button><button id="dHoje">Hoje</button></div>
@@ -134,21 +153,21 @@ footer{color:var(--mut);font-size:12px;margin-top:18px;text-align:center}
   <div class="small" style="margin-top:10px">Conta os atendimentos pelo dia em que foram agendados. Verde = meta batida · amarelo = abaixo da meta · vermelho = nenhum.</div>
 </section>
 
-<section class="grid two">
+<section class="grid two" data-s="4">
   <div class="card"><h2>📅 Agenda de atendimentos</h2>
     <table><thead><tr><th>Data</th><th>Hora</th><th>Corretor</th><th>Status</th></tr></thead><tbody id="agenda"></tbody></table>
   </div>
   <div class="card"><h2 id="tMes">Vendas por mês</h2><div class="chart" style="height:300px"><canvas id="cMes"></canvas></div></div>
 </section>
 
-<section class="grid four">
+<section class="grid four" data-s="5">
   <div class="card"><h2>Por empreendimento</h2><div class="chart"><canvas id="cEmp"></canvas></div></div>
   <div class="card"><h2>Canal da venda</h2><div class="chart"><canvas id="cCan"></canvas></div></div>
   <div class="card"><h2>Origem do lead</h2><div class="chart"><canvas id="cOri"></canvas></div></div>
   <div class="card"><h2>Status das vendas</h2><div class="chart"><canvas id="cSta"></canvas></div></div>
 </section>
 
-<section class="grid two">
+<section class="grid two" data-s="6">
   <div class="card"><h2>Últimas vendas</h2>
     <table><thead><tr><th>Data</th><th>Empreendimento</th><th>Corretor</th><th>Canal</th><th>Status</th><th class="n">Valor</th></tr></thead><tbody id="ult"></tbody></table>
   </div>
@@ -329,6 +348,31 @@ function renderRotina(){
 }
 document.getElementById('rBtn').onclick=()=>{verSemana=!verSemana;document.getElementById('rBtn').textContent=verSemana?'Ocultar semana':'Ver semana';renderRotina();};
 setInterval(()=>{try{renderRotina()}catch(e){}},30000);
+
+const SL=[{s:1,n:'⏰ Rotina & metas'},{s:2,n:'🏆 Ranking'},{s:3,n:'📞 Agendamentos do dia'},{s:4,n:'📅 Agenda & vendas'},{s:5,n:'📊 Gráficos'},{s:6,n:'🧾 Últimas vendas'}];
+const QS=new URLSearchParams(location.search);
+const DUR=Math.max(8,+QS.get('tv')||20)*1000;
+let tvOn=false, slide=0, tvT=null;
+document.getElementById('tabs').innerHTML=SL.map((x,i)=>`<button data-i="${i}">${x.n}</button>`).join('');
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{showSlide(+b.dataset.i);restartTV();});
+function showSlide(i){
+  slide=(i+SL.length)%SL.length;
+  document.querySelectorAll('section[data-s]').forEach(e=>e.classList.toggle('on',+e.dataset.s===SL[slide].s));
+  document.querySelectorAll('#tabs button').forEach((b,k)=>b.classList.toggle('at',k===slide));
+  const p=document.querySelector('#prog i'); p.classList.remove('run'); void p.offsetWidth; p.style.setProperty('--dur',DUR/1000+'s'); p.classList.add('run');
+  Object.values(charts).forEach(c=>{try{c.resize()}catch(e){}});
+  window.scrollTo(0,0);
+}
+function restartTV(){clearInterval(tvT);tvT=setInterval(()=>showSlide(slide+1),DUR);}
+const tvZoom=()=>{document.body.style.zoom=tvOn?Math.max(.8,Math.min(2,window.innerWidth/1500)):'';};
+window.addEventListener('resize',tvZoom);
+function setTV(on){
+  tvOn=on; document.body.classList.toggle('tv',on); tvZoom();
+  document.getElementById('tvBtn').textContent=on?'✕ Sair do modo TV':'📺 Modo TV';
+  if(on){showSlide(0);restartTV();} else {clearInterval(tvT);}
+}
+document.getElementById('tvBtn').onclick=()=>setTV(!tvOn);
+if(QS.has('tv')) setTV(true);
 
 const mudaDia=k=>{const d=new Date((diaEl.value||hojeISO())+'T12:00:00');d.setDate(d.getDate()+k);diaEl.value=iso(d);renderDia();};
 document.getElementById('dPrev').onclick=()=>mudaDia(-1);
