@@ -1,7 +1,7 @@
 {
-  "atualizado_em": "2026-12-02T15:30:00-03:00",
+  "atualizado_em": "2026-12-02T15:45:00-03:00",
   "exemplo": false,
-  "time": ["Paulo Pichetti", "João Pedro", "Douglas", "José Alfredo", "Carol", "Luis", "Paulo do Douglas"],
+  "time": ["Paulo Pichetti", "João Pedro", "Douglas", "José Alfredo", "Carol", "Luis", "Paulo do Douglas", "Danilo"],
   "metas": { "2026-12": { "vendas_equipe": 5 } },
   "meta_agendamentos_dia": 2,
   "recado": "Dezembro começou! Meta da equipe: 5 vendas no mês. Mínimo de 2 agendamentos por corretor, todos os dias.",
