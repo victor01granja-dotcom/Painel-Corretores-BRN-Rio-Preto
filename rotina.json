@@ -24,7 +24,6 @@
       {"ini":"15:30","fim":"19:00","tipo":"prod","titulo":"Produtividade","desc":"Meta do bloco: 10 contatos e 2 agendamentos"}
     ],
     "4": [
-      {"ini":"08:00","fim":"09:00","tipo":"treino","titulo":"Treinamento","desc":"Capacitação da equipe."},
       {"ini":"09:00","fim":"10:00","tipo":"adm","titulo":"ADM","desc":"Tratar docs · Subir pastas · Cadastrar leads de ações · Planejar prospecção externa · Alimentar redes sociais"},
       {"ini":"10:30","fim":"14:00","tipo":"prod","titulo":"Produtividade","desc":"Meta do bloco: 10 contatos e 2 agendamentos"},
       {"ini":"14:00","fim":"15:30","tipo":"adm","titulo":"ADM","desc":"Tratar docs · Subir pastas · Cadastrar leads de ações · Planejar prospecção externa · Alimentar redes sociais"},
