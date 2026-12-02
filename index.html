@@ -6,7 +6,7 @@
 <title>Painel de Corretores · BRN Rio Preto</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <style>
-:root{--bg:#0f1720;--card:#17212d;--line:#24313f;--txt:#e8eef4;--mut:#8ea0b2;--acc:#2fb67c;--blue:#4a90d9;--gold:#e0a83a}
+:root{--bg:#0f1720;--card:#17212d;--line:#24313f;--txt:#e8eef4;--mut:#8ea0b2;--acc:#2fb67c;--blue:#4a90d9;--gold:#e0a83a;--red:#e05a66}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--txt);padding:24px;max-width:1500px;margin:auto}
 header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;margin-bottom:20px}
@@ -16,18 +16,26 @@ h1{font-size:26px;font-weight:700}
 .live{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--mut)}
 .dot{width:9px;height:9px;border-radius:50%;background:var(--acc);animation:p 2s infinite}
 @keyframes p{50%{opacity:.3}}
-select{background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:15px;font-weight:600;cursor:pointer}
+select,input[type=date],button{background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:9px 13px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit}
+input[type=date]{color-scheme:dark}
+button:hover{border-color:var(--mut)}
 .grid{display:grid;gap:16px}
-.kpis{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-bottom:16px}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-bottom:16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;overflow-x:auto}
 .k-l{color:var(--mut);font-size:13px;text-transform:uppercase;letter-spacing:.04em}
 .k-v{font-size:32px;font-weight:700;margin-top:6px}
 .k-s{color:var(--mut);font-size:13px;margin-top:4px}
+.bar{height:8px;background:var(--line);border-radius:4px;margin-top:10px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--acc);border-radius:4px}
 .two{grid-template-columns:1.3fr 1fr;margin-bottom:16px}
-.three{grid-template-columns:repeat(3,1fr);margin-bottom:16px}
-@media(max-width:1000px){.two,.three{grid-template-columns:1fr}}
+.four{grid-template-columns:repeat(4,1fr);margin-bottom:16px}
+@media(max-width:1200px){.four{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:1000px){.two,.four{grid-template-columns:1fr}}
 h2{font-size:16px;margin-bottom:14px}
 h3{font-size:14px;color:var(--mut);font-weight:600;margin:22px 0 8px;text-transform:uppercase;letter-spacing:.04em}
+.hd{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.hd h2{margin:0}
+.nav{display:flex;gap:6px;align-items:center}
 table{width:100%;border-collapse:collapse;font-size:15px}
 th{color:var(--mut);font-weight:500;text-align:left;font-size:12px;text-transform:uppercase;padding:8px 6px;border-bottom:1px solid var(--line)}
 td{padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
@@ -39,14 +47,19 @@ td.c,th.c{text-align:center;font-variant-numeric:tabular-nums}
 #rank tr:nth-child(2) .pos{background:#a8b2bd;color:#111}
 #rank tr:nth-child(3) .pos{background:#b87333;color:#111}
 .av{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none;display:grid;place-items:center;font-weight:700;font-size:15px;color:#fff;border:2px solid var(--line)}
+.av.sm{width:32px;height:32px;font-size:11px}
 #rank tr:nth-child(1) .av{border-color:#c9a227}
 .big{font-size:18px;font-weight:700}
-.small{color:var(--mut);font-size:12px}
+.small{color:var(--mut);font-size:12px;font-weight:400}
 .zero{color:var(--mut)}
 .tag{font-size:12px;padding:3px 8px;border-radius:20px;white-space:nowrap}
 .s-ass,.a-real{background:#173d2c;color:#5fd69f}.s-emi,.a-ag{background:#1b3150;color:#7db4ee}.s-res{background:#463513;color:#f0c46a}.a-falt{background:#4a1f24;color:#f08a94}
+.cel{display:inline-grid;place-items:center;width:42px;height:34px;border-radius:8px;font-weight:700;font-size:15px}
+.ok{background:#173d2c;color:#5fd69f}.meio{background:#463513;color:#f0c46a}.nada{background:#4a1f24;color:#f08a94}.fut{background:transparent;color:#4b5b6b}
+th.sel,td.sel{background:#1c2a38}
+.resumo{font-size:15px;margin-bottom:10px}
 .recado{font-size:17px;line-height:1.5;border-left:4px solid var(--acc);padding-left:14px}
-.chart{position:relative;height:260px}
+.chart{position:relative;height:240px}
 .empty{color:var(--mut);padding:20px 0;text-align:center}
 .hoje{outline:1px solid var(--acc);outline-offset:-1px}
 footer{color:var(--mut);font-size:12px;margin-top:18px;text-align:center}
@@ -72,6 +85,16 @@ footer{color:var(--mut);font-size:12px;margin-top:18px;text-align:center}
   <table><thead><tr><th>Parceiro</th><th class="c">Vendas</th><th class="n">VGV</th><th class="n">Ticket médio</th></tr></thead><tbody id="parc"></tbody></table>
 </section>
 
+<section class="card" style="margin-bottom:16px">
+  <div class="hd">
+    <h2>📞 Meta diária de agendamentos <span class="small">· mínimo <b id="metaDia"></b> por corretor/dia</span></h2>
+    <div class="nav"><button id="dPrev" aria-label="Dia anterior">‹</button><input type="date" id="dia"><button id="dNext" aria-label="Próximo dia">›</button><button id="dHoje">Hoje</button></div>
+  </div>
+  <div class="resumo" id="diaResumo"></div>
+  <table><thead id="diaHead"></thead><tbody id="diaBody"></tbody></table>
+  <div class="small" style="margin-top:10px">Conta os atendimentos pelo dia em que foram agendados. Verde = meta batida · amarelo = abaixo da meta · vermelho = nenhum.</div>
+</section>
+
 <section class="grid two">
   <div class="card"><h2>📅 Agenda de atendimentos</h2>
     <table><thead><tr><th>Data</th><th>Hora</th><th>Corretor</th><th>Status</th></tr></thead><tbody id="agenda"></tbody></table>
@@ -79,15 +102,16 @@ footer{color:var(--mut);font-size:12px;margin-top:18px;text-align:center}
   <div class="card"><h2 id="tMes">Vendas por mês</h2><div class="chart" style="height:300px"><canvas id="cMes"></canvas></div></div>
 </section>
 
-<section class="grid three">
+<section class="grid four">
   <div class="card"><h2>Por empreendimento</h2><div class="chart"><canvas id="cEmp"></canvas></div></div>
+  <div class="card"><h2>Canal da venda</h2><div class="chart"><canvas id="cCan"></canvas></div></div>
   <div class="card"><h2>Origem do lead</h2><div class="chart"><canvas id="cOri"></canvas></div></div>
   <div class="card"><h2>Status das vendas</h2><div class="chart"><canvas id="cSta"></canvas></div></div>
 </section>
 
 <section class="grid two">
   <div class="card"><h2>Últimas vendas</h2>
-    <table><thead><tr><th>Data</th><th>Empreendimento</th><th>Corretor</th><th>Status</th><th class="n">Valor</th></tr></thead><tbody id="ult"></tbody></table>
+    <table><thead><tr><th>Data</th><th>Empreendimento</th><th>Corretor</th><th>Canal</th><th>Status</th><th class="n">Valor</th></tr></thead><tbody id="ult"></tbody></table>
   </div>
   <div class="card"><h2>📣 Recado do gerente</h2><p class="recado" id="recado"></p></div>
 </section>
@@ -96,6 +120,7 @@ footer{color:var(--mut);font-size:12px;margin-top:18px;text-align:center}
 <script>
 const MESES=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
 const MESES_L=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const SEM=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
 const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
 const sum=a=>a.reduce((s,x)=>s+x.valor,0);
 const fmtData=s=>s.split('-').reverse().join('/');
@@ -103,33 +128,37 @@ const statusCls=s=>/assinado/i.test(s)?'s-ass':/reserv/i.test(s)?'s-res':'s-emi'
 const agCls=s=>/realiz/i.test(s)?'a-real':/(falt|não|cancel)/i.test(s)?'a-falt':'a-ag';
 const groupBy=(a,k)=>a.reduce((m,x)=>{(m[x[k]]=m[x[k]]||[]).push(x);return m},{});
 const empty=(c,t)=>`<tr><td colspan="${c}" class="empty">${t||'Nenhuma venda neste período ainda.'}</td></tr>`;
-const hojeISO=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-const CORES=['#2f7d5b','#3a6ea5','#a5663a','#7a4fa0','#a03f5a','#3f8a8f'];
-function avatar(nome){
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const hojeISO=()=>iso(new Date());
+const CORES=['#2f7d5b','#3a6ea5','#a5663a','#7a4fa0','#a03f5a','#3f8a8f','#8a7a2f'];
+function avatar(nome,sm){
+  const cls='av'+(sm?' sm':'');
   const f=FOTOS[nome];
-  if(f) return `<img class="av" src="${f}" alt="${nome}">`;
-  const ini=nome.replace(/\(.*\)/,'').trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();
+  if(f) return `<img class="${cls}" src="${f}" alt="${nome}">`;
+  const ini=nome.replace(/\(.*\)/,'').trim().split(/\s+/).filter(w=>w.length>2||/^[A-ZÀ-Ú]/.test(w)).map(w=>w[0]).slice(0,2).join('').toUpperCase();
   let h=0;for(const ch of nome)h=(h*31+ch.charCodeAt(0))>>>0;
-  return `<span class="av" style="background:${CORES[h%CORES.length]}">${ini}</span>`;
+  return `<span class="${cls}" style="background:${CORES[h%CORES.length]}">${ini}</span>`;
 }
 Chart.defaults.color='#8ea0b2';Chart.defaults.borderColor='#24313f';
 let D=null, AG={agendamentos:[],negociacoes:[]}, FOTOS={}, charts={};
 const sel=document.getElementById('filtro');
+const diaEl=document.getElementById('dia');
 
 function buildFiltro(){
-  const datas=[...D.vendas.map(v=>v.data),...AG.agendamentos.map(a=>a.data)];
+  const datas=[...D.vendas.map(v=>v.data),...AG.agendamentos.map(a=>a.data),...Object.keys(D.metas||{}).map(m=>m+'-01')];
   const anos=[...new Set(datas.map(d=>d.slice(0,4)))].sort().reverse();
   const meses=[...new Set(datas.map(d=>d.slice(0,7)))].sort().reverse();
   const atual=sel.value;
   sel.innerHTML=anos.map(a=>`<option value="${a}">Ano todo · ${a}</option>`).join('')+
     '<optgroup label="Mês">'+meses.map(m=>`<option value="${m}">${MESES_L[+m.slice(5)-1]}/${m.slice(0,4)}</option>`).join('')+'</optgroup>';
   const ok=v=>[...sel.options].some(o=>o.value===v);
-  const hash=location.hash.slice(1);
-  sel.value=ok(atual)?atual:(ok(hash)?hash:anos[0]);
+  const hash=location.hash.slice(1), mesAtual=hojeISO().slice(0,7);
+  sel.value=ok(atual)?atual:ok(hash)?hash:ok(mesAtual)?mesAtual:anos[0];
 }
 
 function chart(id,cfg){ if(charts[id]) charts[id].destroy(); charts[id]=new Chart(document.getElementById(id),cfg); }
 const hbar=(id,obj,color)=>{const e=Object.entries(obj).sort((a,b)=>b[1]-a[1]);chart(id,{type:'bar',data:{labels:e.map(x=>x[0]),datasets:[{data:e.map(x=>x[1]),backgroundColor:color,borderRadius:6}]},options:{indexAxis:'y',maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{beginAtZero:true,ticks:{precision:0}}}}});};
+const time=()=>[...new Set([...(D.time||[]),...D.vendas.filter(v=>v.canal==='Time').map(v=>v.corretor),...AG.agendamentos.map(a=>a.corretor)])];
 
 function render(){
   const p=sel.value, isAno=p.length===4, ano=p.slice(0,4);
@@ -142,26 +171,31 @@ function render(){
   const T=V.filter(v=>v.canal==='Time'), P=V.filter(v=>v.canal!=='Time');
   const realiz=A.filter(a=>/realiz/i.test(a.status)).length;
   let comp='';
-  if(!isAno){ const d=new Date(+ano,+p.slice(5)-2,1); const ant=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'); const na=D.vendas.filter(v=>v.data.startsWith(ant)).length; comp=`${MESES[d.getMonth()]}: ${na} venda${na===1?'':'s'}`; }
+  if(!isAno){ const d=new Date(+ano,+p.slice(5)-2,1); const ant=iso(d).slice(0,7); const na=D.vendas.filter(v=>v.data.startsWith(ant)).length; comp=`${MESES[d.getMonth()]}: ${na} venda${na===1?'':'s'}`; }
   else { const ms=new Set(V.map(v=>v.data.slice(0,7))).size; comp=ms?`média de ${(n/ms).toFixed(1).replace('.',',')} por mês ativo`:''; }
+  const metas=D.metas||{};
+  const meta=isAno?Object.entries(metas).filter(([m])=>m.startsWith(ano)).reduce((s,[,x])=>s+(x.vendas_equipe||0),0):(metas[p]||{}).vendas_equipe;
+  let metaCard;
+  if(meta){ const pc=Math.min(100,T.length/meta*100); const falta=Math.max(0,meta-T.length);
+    metaCard=`<div class="card"><div class="k-l">Meta da equipe ${isAno?'· '+ano:'· '+MESES[+p.slice(5)-1]}</div><div class="k-v">${T.length} <span style="color:var(--mut);font-size:22px">/ ${meta}</span></div><div class="k-s">${falta?`faltam ${falta} venda${falta===1?'':'s'} · ${Math.round(pc)}%`:'🎉 meta batida!'}</div><div class="bar"><i style="width:${pc}%;${falta?'':'background:#c9a227'}"></i></div></div>`;
+  } else metaCard=`<div class="card"><div class="k-l">Vendas do time</div><div class="k-v">${T.length}</div><div class="k-s">${brl(sum(T))} · parceiros: ${P.length}</div></div>`;
   document.getElementById('kpis').innerHTML=`
-   <div class="card"><div class="k-l">Vendas totais</div><div class="k-v">${n}</div><div class="k-s">${brl(vgv)} · ${comp}</div></div>
-   <div class="card"><div class="k-l">Vendas do time</div><div class="k-v">${T.length}</div><div class="k-s">${brl(sum(T))} · parceiros: ${P.length}</div></div>
-   <div class="card"><div class="k-l">Atendimentos</div><div class="k-v">${A.length} <span style="color:var(--mut);font-size:22px">×</span> ${realiz}</div><div class="k-s">agendados × realizados</div></div>
+   ${metaCard}
+   <div class="card"><div class="k-l">Vendas totais</div><div class="k-v">${n}</div><div class="k-s">${brl(vgv)} · time ${T.length} · parceiros ${P.length}</div></div>
+   <div class="card"><div class="k-l">Atendimentos</div><div class="k-v">${A.length} <span style="color:var(--mut);font-size:22px">×</span> ${realiz}</div><div class="k-s">agendados × realizados · ${comp}</div></div>
    <div class="card"><div class="k-l">Negociações em andamento</div><div class="k-v">${NEG.length}</div><div class="k-s">situação atual</div></div>`;
   const gV=groupBy(T,'corretor'), gA=groupBy(A,'corretor'), gN=groupBy(NEG,'corretor');
-  const nomes=[...new Set([...(D.time||[]),...Object.keys(gV),...Object.keys(gA)])];
-  const rank=nomes.map(nome=>{const v=gV[nome]||[],a=gA[nome]||[];return {nome,n:v.length,vgv:sum(v),ag:a.length,re:a.filter(x=>/realiz/i.test(x.status)).length,ng:(gN[nome]||[]).length}})
+  const rank=time().map(nome=>{const v=gV[nome]||[],a=gA[nome]||[];return {nome,n:v.length,vgv:sum(v),ag:a.length,re:a.filter(x=>/realiz/i.test(x.status)).length,ng:(gN[nome]||[]).length}})
     .sort((a,b)=>b.n-a.n||b.vgv-a.vgv||b.ng-a.ng||b.re-a.re||b.ag-a.ag);
   document.getElementById('rank').innerHTML=rank.map((r,i)=>`<tr><td><div class="who"><span class="pos">${i+1}</span>${avatar(r.nome)}<span class="big">${r.nome}</span></div></td>
-    <td class="c"><span class="big">${r.ag} × ${r.re}</span>${r.ag?`<div class="small">${Math.round(r.re/r.ag*100)}% realizados</div>`:''}</td>
+    <td class="c"><span class="big ${r.ag?'':'zero'}">${r.ag} × ${r.re}</span>${r.ag?`<div class="small">${Math.round(r.re/r.ag*100)}% realizados</div>`:''}</td>
     <td class="c"><span class="big ${r.ng?'':'zero'}">${r.ng}</span></td>
     <td class="c"><span class="big ${r.n?'':'zero'}">${r.n}</span></td>
     <td class="n">${r.n?brl(r.vgv):'—'}</td></tr>`).join('');
   const pr=Object.entries(groupBy(P,'corretor')).map(([nome,a])=>({nome,n:a.length,vgv:sum(a)})).sort((a,b)=>b.n-a.n||b.vgv-a.vgv);
   document.getElementById('parc').innerHTML=pr.length?pr.map(r=>`<tr><td>${r.nome}</td><td class="c">${r.n}</td><td class="n">${brl(r.vgv)}</td><td class="n">${brl(r.vgv/r.n)}</td></tr>`).join(''):empty(4);
   const hoje=hojeISO();
-  document.getElementById('agenda').innerHTML=A.length?[...A].sort((a,b)=>(a.data+a.hora).localeCompare(b.data+b.hora)).map(a=>`<tr class="${a.data===hoje?'hoje':''}"><td>${fmtData(a.data).slice(0,5)}${a.data===hoje?' <span class="small">(hoje)</span>':''}</td><td>${a.hora||''}</td><td><div class="who">${avatar(a.corretor).replace('class="av"','class="av" style="width:30px;height:30px;font-size:11px"')}${a.corretor}</div></td><td><span class="tag ${agCls(a.status)}">${a.status}</span></td></tr>`).join(''):empty(4,'Nenhum atendimento agendado neste período.');
+  document.getElementById('agenda').innerHTML=A.length?[...A].sort((a,b)=>(a.data+a.hora).localeCompare(b.data+b.hora)).map(a=>`<tr class="${a.data===hoje?'hoje':''}"><td>${fmtData(a.data).slice(0,5)}${a.data===hoje?' <span class="small">(hoje)</span>':''}</td><td>${a.hora||''}</td><td><div class="who">${avatar(a.corretor,true)}${a.corretor}</div></td><td><span class="tag ${agCls(a.status)}">${a.status}</span></td></tr>`).join(''):empty(4,'Nenhum atendimento agendado neste período.');
   const doAno=D.vendas.filter(v=>v.data.startsWith(ano));
   const mesCount=c=>MESES.map((_,i)=>doAno.filter(v=>+v.data.slice(5,7)===i+1&&(c==='Time'?v.canal==='Time':v.canal!=='Time')).length);
   const hi=i=>isAno||+p.slice(5)===i+1;
@@ -171,13 +205,42 @@ function render(){
     {label:'Parceiros',data:mesCount('Parceiro'),backgroundColor:MESES.map((_,i)=>hi(i)?'#4a90d9':'#24384f'),borderRadius:4}]},
     options:{maintainAspectRatio:false,plugins:{legend:{position:'bottom'}},scales:{x:{stacked:true},y:{stacked:true,beginAtZero:true,ticks:{precision:0}}},
     onClick:(e,el)=>{if(el.length){const m=ano+'-'+String(el[0].index+1).padStart(2,'0');if([...sel.options].some(o=>o.value===m)){sel.value=m;render();}}}}});
-  const cnt=k=>Object.fromEntries(Object.entries(groupBy(V,k)).map(([a,b])=>[a,b.length]));
+  const cnt=(k,def)=>{const m={};V.forEach(v=>{const x=v[k]||def;m[x]=(m[x]||0)+1});return m;};
   hbar('cEmp',cnt('empreendimento'),['#4a90d9','#2fb67c','#e0a83a']);
-  hbar('cOri',cnt('origem'),'#4a90d9');
+  hbar('cCan',cnt('canal_venda','Não informado'),'#2fb67c');
+  hbar('cOri',cnt('origem','Não informada'),'#4a90d9');
   hbar('cSta',cnt('status'),['#4a90d9','#2fb67c','#e0a83a']);
-  document.getElementById('ult').innerHTML=V.length?[...V].sort((a,b)=>b.data.localeCompare(a.data)).slice(0,8).map(v=>`<tr><td>${fmtData(v.data)}</td><td>${v.empreendimento}</td><td>${v.corretor}</td><td><span class="tag ${statusCls(v.status)}">${v.status}</span></td><td class="n">${brl(v.valor)}</td></tr>`).join(''):empty(5);
+  document.getElementById('ult').innerHTML=V.length?[...V].sort((a,b)=>b.data.localeCompare(a.data)).slice(0,8).map(v=>`<tr><td>${fmtData(v.data)}</td><td>${v.empreendimento}</td><td>${v.corretor}</td><td>${v.canal_venda||'<span class="small">—</span>'}</td><td><span class="tag ${statusCls(v.status)}">${v.status}</span></td><td class="n">${brl(v.valor)}</td></tr>`).join(''):empty(6);
   document.getElementById('recado').textContent=D.recado||'';
+  renderDia();
 }
+
+function renderDia(){
+  const meta=D.meta_agendamentos_dia||2, hoje=hojeISO();
+  if(!diaEl.value) diaEl.value=hoje;
+  const dia=diaEl.value;
+  document.getElementById('metaDia').textContent=meta;
+  const dias=[]; const d=new Date(dia+'T12:00:00');
+  while(dias.length<6){ if(d.getDay()!==0) dias.unshift(iso(d)); d.setDate(d.getDate()-1); }
+  const conta=(nome,x)=>AG.agendamentos.filter(a=>a.corretor===nome&&(a.agendado_em||a.data)===x).length;
+  const nomes=time();
+  document.getElementById('diaHead').innerHTML=`<tr><th>Corretor</th>${dias.map(x=>{const w=new Date(x+'T12:00:00');return `<th class="c ${x===dia?'sel':''}">${SEM[w.getDay()]}<br>${fmtData(x).slice(0,5)}</th>`}).join('')}<th>Situação em ${fmtData(dia).slice(0,5)}</th></tr>`;
+  let bateram=0;
+  const linhas=nomes.map(nome=>{
+    const nDia=conta(nome,dia); if(nDia>=meta) bateram++;
+    const cels=dias.map(x=>{ if(x>hoje) return `<td class="c ${x===dia?'sel':''}"><span class="cel fut">–</span></td>`; const c=conta(nome,x); return `<td class="c ${x===dia?'sel':''}"><span class="cel ${c>=meta?'ok':c>0?'meio':'nada'}">${c}</span></td>`;}).join('');
+    const sit=dia>hoje?'<span class="small">—</span>':nDia>=meta?'<span class="tag a-real">✅ Meta batida</span>':`<span class="tag ${nDia?'s-res':'a-falt'}">Faltam ${meta-nDia}</span>`;
+    return {nome,nDia,html:`<tr><td><div class="who">${avatar(nome,true)}${nome}</div></td>${cels}<td>${sit}</td></tr>`};
+  }).sort((a,b)=>b.nDia-a.nDia);
+  document.getElementById('diaBody').innerHTML=linhas.map(l=>l.html).join('');
+  const quando=dia===hoje?'hoje':'em '+fmtData(dia);
+  document.getElementById('diaResumo').innerHTML=dia>hoje?`<span class="small">Dia ainda não chegou.</span>`:`<b>${bateram} de ${nomes.length}</b> corretores bateram a meta ${quando} · total de <b>${nomes.reduce((s,n)=>s+conta(n,dia),0)}</b> agendamentos (meta da equipe: ${meta*nomes.length})`;
+}
+const mudaDia=k=>{const d=new Date((diaEl.value||hojeISO())+'T12:00:00');d.setDate(d.getDate()+k);diaEl.value=iso(d);renderDia();};
+document.getElementById('dPrev').onclick=()=>mudaDia(-1);
+document.getElementById('dNext').onclick=()=>mudaDia(1);
+document.getElementById('dHoje').onclick=()=>{diaEl.value=hojeISO();renderDia();};
+diaEl.addEventListener('change',renderDia);
 
 const getJSON=(f,def)=>fetch(f+'?t='+Date.now()).then(r=>r.ok?r.json():def).catch(()=>def);
 async function load(){
