@@ -1,7 +1,7 @@
 {
-  "atualizado_em": "2026-12-02T14:25:00-03:00",
+  "atualizado_em": "2026-12-02T15:22:00-03:00",
   "exemplo": false,
-  "time": ["Paulo Pichetti", "João Pedro", "Douglas"],
+  "time": ["Paulo Pichetti", "João Pedro", "Douglas", "José Alfredo", "Carol", "Luis", "Paulo do Douglas"],
   "recado": "Dezembro começou! Foco: converter as reservas em contrato e retornar todos os leads em até 1 hora.",
   "vendas": [
     {"data":"2026-12-02","canal":"Time","empreendimento":"Bosque Lago Sul","corretor":"Douglas","origem":"Corujão","status":"Contrato emitido","valor":280942},
