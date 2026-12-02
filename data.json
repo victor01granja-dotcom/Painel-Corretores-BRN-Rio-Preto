@@ -1,24 +1,33 @@
 {
-  "atualizado_em": "2026-12-02T13:15:00-03:00",
-  "periodo": "Dezembro/2026",
-  "exemplo": true,
-  "meta_mes": { "vendas": 20, "vgv": 6000000 },
-  "corretores": [
-    { "nome": "Corretor A", "vendas": 5, "vgv": 1450000, "visitas": 18, "propostas": 8, "leads": 60 },
-    { "nome": "Corretor B", "vendas": 4, "vgv": 1180000, "visitas": 15, "propostas": 7, "leads": 52 },
-    { "nome": "Corretor C", "vendas": 3, "vgv": 870000, "visitas": 12, "propostas": 5, "leads": 45 },
-    { "nome": "Corretor D", "vendas": 2, "vgv": 610000, "visitas": 10, "propostas": 4, "leads": 38 },
-    { "nome": "Corretor E", "vendas": 1, "vgv": 290000, "visitas": 6, "propostas": 2, "leads": 30 }
-  ],
-  "empreendimentos": [
-    { "nome": "Reserva Terraris", "vendas": 9, "vgv": 2900000, "estoque": 41 },
-    { "nome": "Bosque Lago Sul", "vendas": 6, "vgv": 1500000, "estoque": 58 }
-  ],
-  "vendas_semana": [
-    { "semana": "Sem 1", "vendas": 4 },
-    { "semana": "Sem 2", "vendas": 5 },
-    { "semana": "Sem 3", "vendas": 3 },
-    { "semana": "Sem 4", "vendas": 3 }
-  ],
-  "recado": "Foco da semana: confirmar visitas agendadas e retornar todos os leads em até 1 hora."
+  "atualizado_em": "2026-12-02T14:20:00-03:00",
+  "exemplo": false,
+  "recado": "Dezembro começou! Foco: converter as reservas em contrato e retornar todos os leads em até 1 hora.",
+  "vendas": [
+    {"data":"2026-12-02","canal":"Time","empreendimento":"Bosque Lago Sul","corretor":"Douglas","origem":"Corujão","status":"Contrato emitido","valor":280942},
+    {"data":"2026-11-27","canal":"Time","empreendimento":"Reserva Terraris","corretor":"Paulo","origem":"WhatsApp/Orgânico","status":"Contrato assinado","valor":284089},
+    {"data":"2026-11-14","canal":"Time","empreendimento":"Reserva Terraris","corretor":"João Pedro","origem":"Corujão","status":"Reservada","valor":297155},
+    {"data":"2026-11-12","canal":"Parceiro","empreendimento":"Bosque Lago Sul","corretor":"Danilo (parceiro)","origem":"Parceiro","status":"Contrato assinado","valor":309059},
+    {"data":"2026-11-02","canal":"Parceiro","empreendimento":"Reserva Terraris","corretor":"Flávia (Imob Flávia Valoriza)","origem":"Parceiro","status":"Contrato assinado","valor":287017},
+    {"data":"2026-10-27","canal":"Time","empreendimento":"Reserva Terraris","corretor":"Paulo","origem":"Portais","status":"Contrato emitido","valor":287017},
+    {"data":"2026-10-21","canal":"Time","empreendimento":"Bosque Lago Sul","corretor":"Victor (gestor)","origem":"Gestor","status":"Contrato emitido","valor":288191},
+    {"data":"2026-10-13","canal":"Time","empreendimento":"Reserva Terraris","corretor":"Victor (gestor)","origem":"Gestor","status":"Contrato emitido","valor":294213},
+    {"data":"2026-10-10","canal":"Time","empreendimento":"Bosque Lago Sul","corretor":"Victor (gestor)","origem":"Gestor","status":"Contrato emitido","valor":279485},
+    {"data":"2026-10-09","canal":"Time","empreendimento":"Bosque Lago Sul","corretor":"Victor (gestor)","origem":"Gestor","status":"Contrato emitido","valor":288191},
+    {"data":"2026-10-05","canal":"Time","empreendimento":"Reserva Terraris","corretor":"Victor (gestor)","origem":"Gestor","status":"Contrato emitido","valor":295821},
+    {"data":"2026-09-30","canal":"Time","empreendimento":"Reserva Terraris","corretor":"Paulo","origem":"Portais","status":"Contrato emitido","valor":276490},
+    {"data":"2026-09-17","canal":"Time","empreendimento":"Bosque Lago Sul","corretor":"João Pedro","origem":"Portais","status":"Contrato emitido","valor":285563},
+    {"data":"2026-09-11","canal":"Time","empreendimento":"Reserva Terraris","corretor":"Paulo","origem":"Portais","status":"Contrato emitido","valor":273686},
+    {"data":"2026-09-01","canal":"Time","empreendimento":"Reserva Terraris","corretor":"Victor (gestor)","origem":"Gestor","status":"Contrato emitido","valor":270000},
+    {"data":"2026-08-26","canal":"Time","empreendimento":"Reserva Terraris","corretor":"João Pedro","origem":"Portais","status":"Contrato emitido","valor":270000},
+    {"data":"2026-08-13","canal":"Time","empreendimento":"Reserva Terraris","corretor":"Paulo","origem":"Portais","status":"Contrato emitido","valor":272715},
+    {"data":"2026-08-07","canal":"Time","empreendimento":"Bosque Lago Sul","corretor":"Victor (gestor)","origem":"Gestor","status":"Contrato emitido","valor":284142},
+    {"data":"2026-08-06","canal":"Time","empreendimento":"Bosque Lago Sul","corretor":"João Pedro","origem":"Portais","status":"Contrato emitido","valor":283534},
+    {"data":"2026-07-30","canal":"Time","empreendimento":"Reserva Terraris","corretor":"Victor (gestor)","origem":"Gestor","status":"Contrato emitido","valor":270000},
+    {"data":"2026-07-20","canal":"Time","empreendimento":"Reserva Terraris","corretor":"Victor (gestor)","origem":"Gestor","status":"Contrato emitido","valor":295321},
+    {"data":"2026-07-17","canal":"Time","empreendimento":"Reserva Terraris","corretor":"Victor (gestor)","origem":"Gestor","status":"Contrato emitido","valor":293844},
+    {"data":"2026-07-17","canal":"Time","empreendimento":"Bosque Lago Sul","corretor":"Victor (gestor)","origem":"Gestor","status":"Contrato emitido","valor":282729},
+    {"data":"2026-07-16","canal":"Time","empreendimento":"Reserva Terraris","corretor":"Victor (gestor)","origem":"Gestor","status":"Contrato emitido","valor":269500},
+    {"data":"2026-07-15","canal":"Time","empreendimento":"Reserva Terraris","corretor":"Victor (gestor)","origem":"Gestor","status":"Contrato emitido","valor":292601},
+    {"data":"2026-06-25","canal":"Time","empreendimento":"Reserva Terraris","corretor":"Victor (gestor)","origem":"Gestor","status":"Contrato emitido","valor":295259}
+  ]
 }
