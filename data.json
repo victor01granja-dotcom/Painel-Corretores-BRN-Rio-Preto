@@ -1,0 +1,24 @@
+{
+  "atualizado_em": "2026-12-02T13:15:00-03:00",
+  "periodo": "Dezembro/2026",
+  "exemplo": true,
+  "meta_mes": { "vendas": 20, "vgv": 6000000 },
+  "corretores": [
+    { "nome": "Corretor A", "vendas": 5, "vgv": 1450000, "visitas": 18, "propostas": 8, "leads": 60 },
+    { "nome": "Corretor B", "vendas": 4, "vgv": 1180000, "visitas": 15, "propostas": 7, "leads": 52 },
+    { "nome": "Corretor C", "vendas": 3, "vgv": 870000, "visitas": 12, "propostas": 5, "leads": 45 },
+    { "nome": "Corretor D", "vendas": 2, "vgv": 610000, "visitas": 10, "propostas": 4, "leads": 38 },
+    { "nome": "Corretor E", "vendas": 1, "vgv": 290000, "visitas": 6, "propostas": 2, "leads": 30 }
+  ],
+  "empreendimentos": [
+    { "nome": "Reserva Terraris", "vendas": 9, "vgv": 2900000, "estoque": 41 },
+    { "nome": "Bosque Lago Sul", "vendas": 6, "vgv": 1500000, "estoque": 58 }
+  ],
+  "vendas_semana": [
+    { "semana": "Sem 1", "vendas": 4 },
+    { "semana": "Sem 2", "vendas": 5 },
+    { "semana": "Sem 3", "vendas": 3 },
+    { "semana": "Sem 4", "vendas": 3 }
+  ],
+  "recado": "Foco da semana: confirmar visitas agendadas e retornar todos os leads em até 1 hora."
+}
