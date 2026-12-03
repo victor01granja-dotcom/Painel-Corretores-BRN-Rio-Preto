@@ -89,6 +89,15 @@ footer{color:var(--mut);font-size:12px;margin-top:18px;text-align:center}
 .sem td,.sem th{font-size:13px;vertical-align:top}
 .sem .cel2{display:block;border-left:4px solid var(--c);padding:4px 8px;margin-bottom:4px;border-radius:4px;background:#121b26}
 .sem th.hj{color:var(--acc)}
+.ac-row{display:grid;grid-template-columns:26px 34px 1fr auto;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
+.ac-row:last-child{border-bottom:0}
+.ac-nm{font-weight:700;font-size:15px}
+.ac-sb{font-size:12px;color:var(--mut);margin-top:1px}
+.ac-sb.zero-r{color:#f08a94}
+.ac-bar{height:7px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:5px}
+.ac-bar i{display:block;height:100%;background:var(--acc);border-radius:4px}
+.ac-n{font-size:22px;font-weight:800;min-width:30px;text-align:right}
+.ac-row:first-child .ac-bar i{background:#c9a227}
 #tabs,#prog{display:none}
 body.tv{max-width:none;padding:0;overflow:hidden;height:100vh}
 body.tv #wrap{transform-origin:0 0;padding:14px 20px}
@@ -178,7 +187,10 @@ body.tv .av{width:38px;height:38px}
   <div class="card"><h2>Últimas vendas</h2>
     <table><thead><tr><th>Data</th><th>Empreendimento</th><th>Corretor</th><th>Canal</th><th>Status</th><th class="n">Valor</th></tr></thead><tbody id="ult"></tbody></table>
   </div>
-  <div class="card"><h2>📣 Recado do gerente</h2><p class="recado" id="recado"></p></div>
+  <div style="display:grid;gap:16px;align-content:start">
+    <div class="card"><h2>🏁 Acumulado de vendas do time <span class="small">· total, independente do mês selecionado</span></h2><div id="acum"></div></div>
+    <div class="card"><h2>📣 Recado do gerente</h2><p class="recado" id="recado"></p></div>
+  </div>
 </section>
 <footer>Atualiza automaticamente a cada 5 minutos · dica: o link com <b>#2026-12</b> no final abre direto no mês.</footer>
 </div>
@@ -278,6 +290,10 @@ function render(){
   hbar('cSta',cnt('status'),['#4a90d9','#2fb67c','#e0a83a']);
   document.getElementById('ult').innerHTML=V.length?[...V].sort((a,b)=>b.data.localeCompare(a.data)).slice(0,8).map(v=>`<tr><td>${fmtData(v.data)}</td><td>${v.empreendimento}</td><td>${v.corretor}</td><td>${v.canal_venda||'<span class="small">—</span>'}</td><td><span class="tag ${statusCls(v.status)}">${v.status}</span></td><td class="n">${brl(v.valor)}</td></tr>`).join(''):empty(6);
   document.getElementById('recado').textContent=D.recado||'';
+  const gAc=groupBy(D.vendas.filter(v=>v.canal==='Time'),'corretor');
+  const ac=time().map(nm=>({nm,c:(gAc[nm]||[]).length,vgv:sum(gAc[nm]||[])})).sort((a,b)=>b.c-a.c||b.vgv-a.vgv);
+  const acMax=Math.max(1,...ac.map(x=>x.c));
+  document.getElementById('acum').innerHTML=ac.map((x,i)=>`<div class="ac-row"><span class="pos">${i+1}</span>${avatar(x.nm,true)}<div><div class="ac-nm">${x.nm}</div><div class="ac-sb ${x.c?'':'zero-r'}">${x.c?brl(x.vgv)+(x.c===acMax?' · 👑 liderando':` · ${acMax-x.c} venda${acMax-x.c===1?'':'s'} atrás do líder`):'ainda sem venda · bora abrir o placar! 🔥'}</div><div class="ac-bar"><i style="width:${x.c/acMax*100}%"></i></div></div><span class="ac-n ${x.c?'':'zero'}">${x.c}</span></div>`).join('');
   renderDia();
   try{renderRotina()}catch(e){console.error(e)}
   if(typeof tvOn!=='undefined'&&tvOn) fitSoon();
