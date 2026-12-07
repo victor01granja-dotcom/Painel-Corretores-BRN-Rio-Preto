@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-04T10:22:00-03:00",
+  "atualizado_em": "2026-12-07T12:04:00-03:00",
   "agendamentos": [
     {"data":"2026-12-02","hora":"12:00","corretor":"Douglas","status":"Realizado"},
     {"data":"2026-12-03","hora":"15:30","corretor":"Paulo do Douglas","status":"Não compareceu","agendado_em":"2026-12-03"},
@@ -14,6 +14,7 @@
     {"data":"2026-12-05","hora":"12:40","corretor":"Paulo Pichetti","status":"Agendado","agendado_em":"2026-12-03"},
     {"data":"2026-12-07","hora":"13:30","corretor":"João Pedro","status":"Agendado"},
     {"data":"2026-12-08","hora":"10:00","corretor":"Douglas","status":"Agendado","agendado_em":"2026-12-03"},
+    {"data":"2026-12-09","hora":"11:00","corretor":"Paulo Pichetti","status":"Agendado","agendado_em":"2026-12-07"},
     {"data":"2026-12-09","hora":"15:00","corretor":"Carol","status":"Agendado","agendado_em":"2026-12-03"},
     {"data":"2026-12-11","hora":"14:00","corretor":"Paulo Pichetti","status":"Agendado"}
   ],
