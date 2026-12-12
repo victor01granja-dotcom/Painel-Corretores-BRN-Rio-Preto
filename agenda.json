@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-10T18:22:00-03:00",
+  "atualizado_em": "2026-12-12T11:53:00-03:00",
   "agendamentos": [
     {"data":"2026-12-02","hora":"12:00","corretor":"Douglas","status":"Realizado"},
     {"data":"2026-12-03","hora":"15:30","corretor":"Paulo do Douglas","status":"Não compareceu","agendado_em":"2026-12-03"},
@@ -23,7 +23,6 @@
     {"data":"2026-12-14","hora":"14:00","corretor":"João Pedro","status":"Agendado","agendado_em":"2026-12-10"}
   ],
   "negociacoes": [
-    {"corretor":"José Alfredo","desde":"2026-12-09"},
-    {"corretor":"Luis","desde":"2026-12-09"}
+    {"corretor":"José Alfredo","desde":"2026-12-09"}
   ]
 }
