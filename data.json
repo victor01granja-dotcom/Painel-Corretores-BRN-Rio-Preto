@@ -1,13 +1,13 @@
 {
-  "atualizado_em": "2026-12-07T10:19:00-03:00",
+  "atualizado_em": "2026-12-12T11:52:00-03:00",
   "exemplo": false,
   "time": ["Paulo Pichetti", "João Pedro", "Douglas", "José Alfredo", "Carol", "Luis", "Paulo do Douglas", "Danilo"],
   "metas": { "2026-12": { "vendas_equipe": 5 } },
   "meta_agendamentos_dia": 2,
   "recado": "Dezembro começou! Meta da equipe: 5 vendas no mês. Mínimo de 2 agendamentos por corretor, todos os dias.",
   "vendas": [
+    {"data":"2026-12-12","canal":"Time","empreendimento":"Bosque Lago Sul","corretor":"Luis","status":"Reservada","valor":298995.25},
     {"data":"2026-12-05","canal":"Time","empreendimento":"Reserva Terraris","corretor":"Paulo Pichetti","canal_venda":"Indicação","status":"Reservada","valor":294000},
-    {"data":"2026-12-02","canal":"Time","empreendimento":"Bosque Lago Sul","corretor":"Douglas","origem":"Corujão","canal_venda":"Base de clientes","status":"Contrato emitido","valor":280942},
     {"data":"2026-11-27","canal":"Time","empreendimento":"Reserva Terraris","corretor":"Paulo Pichetti","origem":"WhatsApp/Orgânico","status":"Contrato assinado","valor":284089},
     {"data":"2026-11-14","canal":"Time","empreendimento":"Reserva Terraris","corretor":"João Pedro","origem":"Corujão","status":"Reservada","valor":297155},
     {"data":"2026-11-12","canal":"Parceiro","empreendimento":"Bosque Lago Sul","corretor":"Danilo (parceiro)","origem":"Imobiliária parceira","status":"Contrato assinado","valor":309059},
