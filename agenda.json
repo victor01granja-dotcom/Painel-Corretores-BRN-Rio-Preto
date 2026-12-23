@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-23T09:51:00-03:00",
+  "atualizado_em": "2026-12-23T09:52:00-03:00",
   "agendamentos": [
     {"data":"2026-08-06","hora":"","corretor":"João Pedro","status":"Realizado","agendado_em":"atendimento da venda","obs":"gerou venda"},
     {"data":"2026-08-13","hora":"","corretor":"Paulo Pichetti","status":"Realizado","agendado_em":"atendimento da venda","obs":"gerou venda"},
@@ -35,6 +35,8 @@
     {"data":"2026-12-23","hora":"","corretor":"Douglas","status":"Realizado","agendado_em":"atendimento da venda","obs":"gerou venda"}
   ],
   "negociacoes": [
-    {"corretor":"José Alfredo","desde":"2026-12-09"}
+    {"corretor":"José Alfredo","desde":"2026-12-09"},
+    {"corretor":"Douglas","desde":"2026-12-23"},
+    {"corretor":"Paulo Pichetti","desde":"2026-12-23"}
   ]
 }
